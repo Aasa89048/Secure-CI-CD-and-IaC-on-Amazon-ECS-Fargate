@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+*.tfvars
+!*.example.tfvars
+crash.log
+crash.*.log
+
+# Credentials
+*.pem
+*.key
+.aws/
+
+# IDE
+.vscode/
+.idea/
