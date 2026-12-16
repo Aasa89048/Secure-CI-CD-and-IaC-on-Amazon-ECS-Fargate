@@ -1,5 +1,9 @@
 from fastapi import FastAPI
+from fastapi import HTTPException
+from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
 
+from app.database import engine
 app = FastAPI(
     title="Task Management API",
     description="Secure CI/CD and IaC on Amazon ECS Fargate",
@@ -20,3 +24,16 @@ def liveness():
 @app.get("/version")
 def version():
     return {"version": app.version}
+@app.get("/health/ready")
+def readiness():
+    try:
+        with engine.connect() as connection:
+            connection.execute(text("SELECT 1"))
+
+        return {"status": "ready"}
+
+    except SQLAlchemyError:
+        raise HTTPException(
+            status_code=503,
+            detail="Database unavailable"
+        )
